@@ -51,8 +51,8 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --external:bufferutil --external:utf-8-validate --format=cjs --platform=node",
-    "watch": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --external:bufferutil --external:utf-8-validate --format=cjs --platform=node --watch",
+    "compile": "esbuild ./src/extension.ts ./src/daemon.ts --bundle --outdir=out --outbase=src --external:vscode --external:bufferutil --external:utf-8-validate --format=cjs --platform=node",
+    "watch": "esbuild ./src/extension.ts ./src/daemon.ts --bundle --outdir=out --outbase=src --external:vscode --external:bufferutil --external:utf-8-validate --format=cjs --platform=node --watch",
     "update": "npm run compile && npx @vscode/vsce package --allow-missing-repository --skip-license && code --install-extension antigravity-assistant-1.0.0.vsix --force"
   },
   "devDependencies": {
